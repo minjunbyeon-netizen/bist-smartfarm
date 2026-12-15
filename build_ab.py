@@ -13,9 +13,9 @@ DEPT = {
 }
 SHOW = ["farm"]
 STYLE = {
-    "a": dict(eyebrow="2027학년도 조기취업형 계약학과", hero_h=1712, overlap="-24%",
+    "a": dict(eyebrow="2027학년도 조기취업형 계약학과", hero_h=1712, overlap="-24%", cd_k="정시 원서접수 2027. 1. 4. ~ 1. 20.", cd_s="마감까지",
               alt="입학이 곧 취업. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 Ⅰ유형 수혜 시)."),
-    "b": dict(eyebrow="학생증이랑 사원증, 같이 받자", hero_h=1440, overlap="0",
+    "b": dict(eyebrow="학생증이랑 사원증, 같이 받자", hero_h=1440, overlap="0", cd_k="원서접수 마감까지", cd_s="",
               alt="학생증이랑 사원증, 같이 받자. 입학은 곧 입사. 1학년 등록금 0원, 전형방법 면접 100%, 취·창업지원금 학기당 200만원(희망사다리 Ⅰ유형 수혜 시)."),
 }
 
@@ -47,11 +47,14 @@ img{display:block;max-width:100%}
 .hero img{width:100%;height:auto}
 .cd{position:absolute;inset:0;container-type:inline-size;pointer-events:none}
 .cd-in{position:absolute;margin:0;left:42.78cqw;top:58.4cqw;display:flex;flex-direction:column;gap:0.64cqw;color:var(--bg);white-space:nowrap}
-.cd-k{font-size:max(2.35cqw,var(--fs-11));font-weight:700;line-height:1.2;letter-spacing:-0.02em}
+.cd-k{font-size:max(2.8cqw,var(--fs-11));font-weight:700;line-height:1.2;letter-spacing:-0.02em}
 .cd-v{display:flex;align-items:baseline;gap:1.6cqw;font-size:4.92cqw;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
 .cd-d{color:var(--accent-2)}
+.cd-s{font-size:max(2.35cqw,var(--fs-11));font-weight:700;letter-spacing:-0.02em}
+.is-a .cd-v{font-size:4.6cqw}
 .is-b .cd-in{left:20.5cqw;top:125.2cqw;flex-direction:row;align-items:baseline;gap:1.6cqw}
 .is-b .cd-v{font-size:3.4cqw}
+.is-b .cd-k{font-size:max(2.35cqw,var(--fs-11))}
 
 .panel{position:relative;margin:var(--overlap) 0 0;padding:var(--sp-4) var(--sp-3) var(--sp-5);background:var(--bg);border-radius:var(--r-lg) var(--r-lg) 0 0}
 .panel .eyebrow{margin:0 0 var(--sp-1);font-size:var(--fs-15);font-weight:700;color:var(--muted);letter-spacing:-0.02em}
@@ -141,7 +144,7 @@ set(location.hash==='#ai'?'ai':'farm',false)})();
 (()=>{const END=Date.parse('2027-01-20T23:59:59+09:00'),ks=document.querySelectorAll('.cd-k'),ds=document.querySelectorAll('.cd-d'),ts=document.querySelectorAll('.cd-t');
 let off=0,id;const p=n=>String(n).padStart(2,'0'),put=(l,v)=>l.forEach(e=>e.textContent=v);
 const tick=()=>{const r=Math.floor((END-(Date.now()+off))/1000);
- if(r<0){put(ks,'정시 원서접수');put(ds,'마감되었습니다');put(ts,'');clearInterval(id);return}
+ if(r<0){put(ks,'정시 원서접수');put(document.querySelectorAll('.cd-s'),'');put(ds,'마감되었습니다');put(ts,'');clearInterval(id);return}
  const D=Math.floor(r/86400);put(ds,D?'D-'+D:'D-DAY');put(ts,p(Math.floor(r%86400/3600))+':'+p(Math.floor(r%3600/60))+':'+p(r%60))};
 tick();id=setInterval(tick,1000);
 const t0=Date.now();fetch(location.href,{method:'HEAD',cache:'no-store'}).then(res=>{const sd=Date.parse(res.headers.get('Date'));if(sd)off=sd+500-(t0+Date.now())/2;tick()},()=>{})})();
@@ -208,7 +211,7 @@ def page(st):
   <div class="hero is-{st}">
 {picture(st, "farm")}
 {"" if "ai" not in SHOW else picture(st, "ai")}
-    <div class="cd"><p class="cd-in" role="timer"><span class="cd-k">원서접수 마감까지</span><span class="cd-v"><b class="cd-d">D-</b><span class="cd-t">00:00:00</span></span></p></div>
+    <div class="cd"><p class="cd-in" role="timer"><span class="cd-k">{s['cd_k']}</span><span class="cd-v">{'<span class="cd-s">' + s['cd_s'] + '</span>' if s['cd_s'] else ''}<b class="cd-d">D-</b><span class="cd-t">00:00:00</span></span></p></div>
   </div>
 
   <section class="panel">
