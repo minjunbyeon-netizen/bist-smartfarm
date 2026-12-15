@@ -1,5 +1,5 @@
 # 2개 학과 랜딩 시안 A·B 생성기 — docs/a/index.html · docs/b/index.html
-# 한 페이지에 학과 탭 2개(스마트팜치유산업과 #farm · AI캐릭터디자인과 #ai). 광고 주소 끝에 #ai 를 붙이면 AI캐릭터 탭으로 열린다.
+# 온라인 광고는 스마트팜만 하므로 랜딩도 스마트팜치유산업과만 보인다 (2026-12-15). SHOW 에 "ai" 를 더하면 학과 탭 2개(#farm · #ai)가 생긴다.
 # 그림은 서면 스크린도어 시안 생성기(build_sheet_2612_ab.py)의 접수칩 없는 판 → docs/ab/img/
 import os
 
@@ -11,6 +11,7 @@ DEPT = {
     "ai": dict(name="AI캐릭터디자인과", intro="https://early.bist.ac.kr/?startscene=scene_006",
                profs=[("이종훈 교수", "010-9904-5429"), ("이근우 교수", "010-4596-7617")]),
 }
+SHOW = ["farm"]
 STYLE = {
     "a": dict(eyebrow="2027학년도 조기취업형 계약학과", hero_h=1712, overlap="-24%",
               alt="입학이 곧 취업. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 Ⅰ유형 수혜 시)."),
@@ -173,40 +174,47 @@ def intro_link(dept):
     return f"""      <li class="is-{dept}"><a href="{DEPT[dept]['intro']}" target="_blank" rel="noopener">
         <span>학과 소개 보기<small>사업단 홈페이지에서 {DEPT[dept]['name']}를 봅니다</small></span><span class="ar" aria-hidden="true">→</span></a></li>"""
 
+def tabs():
+    if len(SHOW) < 2:
+        return ""
+    return """  <div class="tabs" role="tablist" aria-label="모집학과">
+    <button type="button" role="tab" data-d="farm" aria-selected="true">스마트팜치유산업과</button>
+    <button type="button" role="tab" data-d="ai" aria-selected="false">AI캐릭터디자인과</button>
+  </div>"""
+
 def page(st):
     s = STYLE[st]
+    NAMES = " · ".join(DEPT[d]["name"] for d in SHOW)
+    TITLE = (DEPT["farm"]["name"] + " 신입생 모집" if SHOW == ["farm"] else "조기취업형 계약학과 신입생 모집") + " · 부산과학기술대학교"
     return f"""<!doctype html>
 <html lang="ko" data-dept="farm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>조기취업형 계약학과 신입생 모집 · 부산과학기술대학교</title>
+<title>{TITLE}</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="2027학년도 부산과학기술대학교 조기취업형 계약학과 스마트팜치유산업과 · AI캐릭터디자인과 신입생을 모집합니다. 정시 원서접수 2027. 1. 4. ~ 1. 20.">
-<meta property="og:title" content="입학이 곧 취업 · 조기취업형 계약학과 신입생 모집">
+<meta name="description" content="2027학년도 부산과학기술대학교 조기취업형 계약학과 {NAMES} 신입생을 모집합니다. 정시 원서접수 2027. 1. 4. ~ 1. 20.">
+<meta property="og:title" content="입학이 곧 취업 · {TITLE.split(' · ')[0]}">
 <meta property="og:image" content="https://minjunbyeon-netizen.github.io/bist-smartfarm/img/og.jpg">
 <meta name="theme-color" content="#0c803e">
 <link rel="icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>{CSS.replace("var(--overlap)", s["overlap"])}</style>
+<style>{CSS.replace("var(--overlap)", s["overlap"]).replace("calc(100vh - 248px)", "calc(100vh - 248px)" if len(SHOW) > 1 else "calc(100vh - 176px)")}</style>
 </head>
 <body>
 <main class="page">
-  <div class="tabs" role="tablist" aria-label="모집학과">
-    <button type="button" role="tab" data-d="farm" aria-selected="true">스마트팜치유산업과</button>
-    <button type="button" role="tab" data-d="ai" aria-selected="false">AI캐릭터디자인과</button>
-  </div>
+{tabs()}
   <div class="hero is-{st}">
 {picture(st, "farm")}
-{picture(st, "ai")}
+{"" if "ai" not in SHOW else picture(st, "ai")}
     <div class="cd"><p class="cd-in" role="timer"><span class="cd-k">원서접수 마감까지</span><span class="cd-v"><b class="cd-d">D-</b><span class="cd-t">00:00:00</span></span></p></div>
   </div>
 
   <section class="panel">
     <p class="eyebrow">{s['eyebrow']}</p>
 {dept_block("farm")}
-{dept_block("ai")}
+{"" if "ai" not in SHOW else dept_block("ai")}
     <dl class="facts">
       <div class="is-key"><dt>정시 원서접수</dt><dd>2027. 1. 4. ~ 1. 20.</dd></div>
       <div><dt>지원자격</dt><dd>고졸 이상</dd></div>
@@ -219,14 +227,14 @@ def page(st):
       <li><a href="{GUIDE}" target="_blank" rel="noopener">
         <span>모집요강 보기<small>전형 일정과 제출 서류를 확인합니다</small></span><span class="ar" aria-hidden="true">→</span></a></li>
 {intro_link("farm")}
-{intro_link("ai")}
+{"" if "ai" not in SHOW else intro_link("ai")}
     </ul>
 
     <div class="contact">
       <h2>궁금한 점은 전화로 물어봐 주세요</h2>
       <dl>
         <div><dt>문의 사업단</dt>
-        <dd><a href="tel:0513307179">051-330-7179</a> / <a href="tel:0513307174">7174</a></dd></div>{contact_rows("farm")}{contact_rows("ai")}
+        <dd><a href="tel:0513307179">051-330-7179</a> / <a href="tel:0513307174">7174</a></dd></div>{contact_rows("farm")}{contact_rows("ai") if "ai" in SHOW else ""}
       </dl>
     </div>
   </section>
