@@ -15,6 +15,8 @@ SHOW = ["farm"]
 STYLE = {
     "a": dict(eyebrow="2027학년도 조기취업형 계약학과", hero_h=1712, overlap="-24%", cd_k="정시 원서접수 2027. 1. 4. ~ 1. 20.", cd_s="마감까지",
               alt="입학이 곧 취업. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 Ⅰ유형 수혜 시)."),
+    "b2": dict(cls="b", eyebrow="학생증이랑 사원증, 같이 받자", hero_h=1440, overlap="0", cd_k="원서접수 마감까지", cd_s="",
+               alt="학생증이랑 사원증, 같이 받자. 입학은 곧 입사. 정시 원서접수 2027. 1. 4. ~ 1. 20., 1학년 등록금 0원, 취·창업지원금 학기당 200만원(희망사다리 Ⅰ유형 수혜 시)."),
     "b": dict(eyebrow="학생증이랑 사원증, 같이 받자", hero_h=1440, overlap="0", cd_k="원서접수 마감까지", cd_s="",
               alt="학생증이랑 사원증, 같이 받자. 입학은 곧 입사. 1학년 등록금 0원, 전형방법 면접 100%, 취·창업지원금 학기당 200만원(희망사다리 Ⅰ유형 수혜 시)."),
 }
@@ -208,7 +210,7 @@ def page(st):
 <body>
 <main class="page">
 {tabs()}
-  <div class="hero is-{st}">
+  <div class="hero is-{s.get('cls', st)}">
 {picture(st, "farm")}
 {"" if "ai" not in SHOW else picture(st, "ai")}
     <div class="cd"><p class="cd-in" role="timer"><span class="cd-k">{s['cd_k']}</span><span class="cd-v">{'<span class="cd-s">' + s['cd_s'] + '</span>' if s['cd_s'] else ''}<b class="cd-d">D-</b><span class="cd-t">00:00:00</span></span></p></div>
