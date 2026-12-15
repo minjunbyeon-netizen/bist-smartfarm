@@ -258,9 +258,50 @@ def page(st):
 </html>
 """
 
+# /ab/ — A안·B안 그림이 3초마다 번갈아 나온다 (2026-12-15). 오른쪽(휴대폰은 아래) 안내는 A안 그대로.
+ROT_CSS = """
+@media (max-width:1023px){
+  .hero.is-rot{display:grid;aspect-ratio:935/1488;overflow:hidden}
+  .hero.is-rot + .panel{margin-top:-24px}
+}
+.hero.is-rot{display:grid}
+.slide{grid-area:1 / 1;align-self:start;position:relative;opacity:0;transition:opacity .6s ease}
+.slide.is-on{opacity:1}
+@media (min-width:1024px){.slide{align-self:stretch;height:100%}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+"""
+ROT_JS = "(()=>{const s=[...document.querySelectorAll('.slide')];if(s.length<2)return;let i=0;setInterval(()=>{if(document.hidden)return;s[i].classList.remove('is-on');s[i].setAttribute('aria-hidden','true');i=(i+1)%s.length;s[i].classList.add('is-on');s[i].removeAttribute('aria-hidden')},3000)})();"
+
+def rot_slide(st, img, hero_h, on):
+    s = STYLE[st]; i = f"img/{img}"
+    cd = f"""<div class="cd"><p class="cd-in" role="timer"><span class="cd-k">{s['cd_k']}</span><span class="cd-v">{'<span class="cd-s">' + s['cd_s'] + '</span>' if s['cd_s'] else ''}<b class="cd-d">D-</b><span class="cd-t">00:00:00</span></span></p></div>"""
+    return f"""    <div class="slide is-{s.get('cls', st)}{' is-on' if on else ''}"{'' if on else ' aria-hidden="true"'}>
+      <picture>
+        <source media="(min-width:1024px)" srcset="img/{st}_farm_poster.webp 935w, img/{st}_farm_poster@2x.webp 1870w" sizes="440px" width="935" height="1785">
+        <img {'fetchpriority="high"' if on else 'decoding="async"'} src="{i}.webp" srcset="{i}.webp 935w, {i}@2x.webp 1870w" sizes="(min-width:560px) 560px, 100vw" width="935" height="{hero_h}"
+          alt="부산과학기술대학교 2027학년도 정원외 특별전형 스마트팜치유산업과 신입생 모집. {s['alt']}">
+      </picture>
+      {cd}
+    </div>"""
+
+def page_rot():
+    h = page("a").replace("../ab/img/", "img/")
+    a, b = h.index('  <div class="hero is-a">'), h.index('  <section class="panel">')
+    hero = f"""  <div class="hero is-rot">
+{rot_slide("a", "a_farm_hero", 1712, True)}
+{rot_slide("b2", "rot_b2_farm_hero", 1488, False)}
+  </div>
+
+"""
+    h = h[:a] + hero + h[b:]
+    h = h.replace("</style>", ROT_CSS + "</style>", 1).replace("<script>", "<script>" + ROT_JS, 1)
+    return h
+
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     for st in STYLE:
         out = os.path.join(here, "docs", st); os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n").write(page(st))
         print("wrote", st)
+    open(os.path.join(here, "docs", "ab", "index.html"), "w", encoding="utf-8", newline="\n").write(page_rot())
+    print("wrote ab (A·B 번갈아)")
