@@ -20,6 +20,7 @@
   --fs-56:56px; --fs-40:40px; --fs-28:28px; --fs-20:20px; --fs-18:18px; --fs-15:15px; --fs-13:13px; --fs-11:11px;
   --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-5:48px; --sp-6:64px;
   --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --line-on-accent:rgba(255,255,255,.32); --shadow:0 12px 32px rgba(0,0,0,.10);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -30,7 +31,7 @@ img{display:block;max-width:100%}
 .page{max-width:560px;margin:0 auto;background:var(--fg)}
 .hero img{width:100%;height:auto}
 
-.panel{position:relative;margin:-29% var(--sp-2) 0;padding:var(--sp-3);background:var(--bg);border-radius:var(--r-lg);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.panel{position:relative;margin:-24% 0 0;padding:var(--sp-4) var(--sp-3) var(--sp-5);background:var(--bg);border-radius:var(--r-lg) var(--r-lg) 0 0}
 .panel .eyebrow{margin:0 0 var(--sp-1);font-size:var(--fs-15);font-weight:700;color:var(--muted);letter-spacing:-0.02em}
 .panel h1{margin:0;font-size:var(--fs-28);font-weight:900;line-height:1.25;color:var(--accent);letter-spacing:-0.02em}
 .panel .date{display:inline-block;margin:var(--sp-2) 0 0;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-sm);background:var(--fg);color:var(--bg);font-size:var(--fs-15);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
@@ -53,29 +54,55 @@ img{display:block;max-width:100%}
 .contact dd{margin:0;white-space:nowrap;font-size:var(--fs-28);font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
 .contact dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-4) var(--sp-3) var(--sp-5);color:var(--bg);font-size:var(--fs-13);font-weight:700;letter-spacing:-0.02em}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-4) var(--sp-3) calc(var(--sp-5) + 88px + env(safe-area-inset-bottom));color:var(--bg);font-size:var(--fs-13);font-weight:700;letter-spacing:-0.02em}
 .foot .org{display:flex;align-items:center;gap:var(--sp-2)}
 .foot .org img{height:24px;width:auto}
 
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:1fr auto;gap:var(--sp-1);max-width:560px;margin:0 auto;padding:var(--sp-1) var(--sp-2) calc(var(--sp-1) + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--border)}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 var(--sp-3);border-radius:var(--r-md);font-size:var(--fs-18);font-weight:800;letter-spacing:-0.02em}
+.dock .go{background:var(--accent-2);color:var(--fg)}
+.dock .call{border:1px solid var(--border);color:var(--accent)}
 @media (max-width:379px){
   .contact dd{font-size:var(--fs-20)}
 }
 @media (min-width:1024px){
+  :root{--card-h:clamp(640px,calc(100vh - 176px),840px)}
   body{background:var(--accent)}
-  .page{display:grid;grid-template-columns:auto minmax(420px,520px);grid-template-rows:1fr auto;column-gap:var(--sp-6);align-items:center;justify-content:center;max-width:none;min-height:100vh;padding:var(--sp-5) var(--sp-5) 0;background:var(--accent)}
-  .hero img{height:calc(100vh - 96px - 80px);min-height:640px;width:auto;border-radius:var(--r-lg)}
-  .panel{margin:0;padding:var(--sp-5)}
+  .page{display:grid;grid-template-columns:auto 520px;align-content:center;justify-content:center;column-gap:var(--sp-5);max-width:none;min-height:100vh;padding:var(--sp-5) var(--sp-5) 0;background:var(--accent)}
+  .hero{height:var(--card-h);aspect-ratio:935/1785;border-radius:var(--r-lg);overflow:hidden;outline:1px solid var(--line-on-accent);box-shadow:var(--shadow)}
+  .hero picture,.hero img{display:block;width:100%;height:100%}
+  .panel{display:flex;flex-direction:column;height:var(--card-h);margin:0;padding:var(--sp-5);outline:1px solid var(--line-on-accent);box-shadow:var(--shadow)}
   .panel h1{font-size:var(--fs-40)}
-  .panel .date{font-size:var(--fs-18)}
-  .foot{grid-column:1 / -1;padding:var(--sp-3) 0}
+  .panel .date{align-self:flex-start;font-size:var(--fs-18)}
+  .contact{margin-top:auto}
+  .foot{grid-column:1 / -1;padding:var(--sp-3) 0 var(--sp-4)}
+  .dock{display:none}
+}
+@media (min-width:1024px) and (max-height:860px){
+  .panel{padding:var(--sp-4) var(--sp-5)}
+  .panel h1{font-size:var(--fs-28)}
+  .panel .date{margin-top:var(--sp-1)}
+  .links{margin-top:var(--sp-2)}
+  .links a{min-height:0;padding:var(--sp-1) var(--sp-3)}
+  .contact{padding-top:var(--sp-2)}
+  .contact dd{font-size:var(--fs-20)}
+}
+@media (min-width:600px) and (max-width:1023px){
+  body,.page{background:var(--accent)}
+  .page{padding-top:var(--sp-4)}
+  .hero{border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden}
+  .foot{background:var(--fg)}
 }
 </style>
 </head>
 <body>
 <main class="page">
   <div class="hero">
-    <img src="img/hero.webp" srcset="img/hero.webp 935w, img/hero@2x.webp 1870w" sizes="(min-width:1024px) 50vw, 100vw" width="935" height="1712"
-      alt="부산과학기술대학교 2027학년도 정원외 특별전형. 입학이 곧 취업. 모집학과 스마트팜치유산업과, 정시 원서접수 2027. 1. 4. ~ 1. 20. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 I유형 수혜 시).">
+    <picture>
+      <source media="(min-width:1024px)" srcset="img/poster.webp 935w, img/poster@2x.webp 1870w" sizes="440px" width="935" height="1785">
+      <img src="img/hero.webp" srcset="img/hero.webp 935w, img/hero@2x.webp 1870w" sizes="100vw" width="935" height="1712"
+        alt="부산과학기술대학교 2027학년도 정원외 특별전형. 입학이 곧 취업. 모집학과 스마트팜치유산업과, 정시 원서접수 2027. 1. 4. ~ 1. 20. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 I유형 수혜 시).">
+    </picture>
   </div>
 
   <section class="panel" aria-labelledby="ttl">
@@ -108,6 +135,10 @@ img{display:block;max-width:100%}
     <span>전문대학 조기취업형계약학과 선도대학 육성지원사업</span>
     <span class="org">주관기관 <img src="img/logo_moe_white.png" alt="교육부"> 부산앵커센터</span>
   </footer>
+  <nav class="dock" aria-label="바로가기">
+    <a class="go" href="https://ipsi.bist.ac.kr/ipsi/sub11/sub01.php?menu=451&amp;child=456" target="_blank" rel="noopener">인터넷 원서접수</a>
+    <a class="call" href="tel:0513307179">전화 문의</a>
+  </nav>
 </main>
 </body>
 </html>
