@@ -35,7 +35,13 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 
 .page{max-width:560px;margin:0 auto;background:var(--fg)}
+.hero{position:relative}
 .hero img{width:100%;height:auto}
+.cd{position:absolute;inset:0;container-type:inline-size;pointer-events:none}
+.cd-in{position:absolute;margin:0;left:42.78cqw;top:58.4cqw;display:flex;flex-direction:column;gap:0.64cqw;color:var(--bg);white-space:nowrap}
+.cd-k{font-size:max(2.35cqw,var(--fs-11));font-weight:700;line-height:1.2;letter-spacing:-0.02em}
+.cd-v{display:flex;align-items:baseline;gap:1.6cqw;font-size:4.92cqw;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.cd-d{color:var(--accent-2)}
 
 .panel{position:relative;margin:-24% 0 0;padding:var(--sp-4) var(--sp-3) var(--sp-5);background:var(--bg);border-radius:var(--r-lg) var(--r-lg) 0 0}
 .panel .eyebrow{margin:0 0 var(--sp-1);font-size:var(--fs-15);font-weight:700;color:var(--muted);letter-spacing:-0.02em}
@@ -120,8 +126,9 @@ img{display:block;max-width:100%}
     <picture>
       <source media="(min-width:1024px)" srcset="img/poster.webp 935w, img/poster@2x.webp 1870w" sizes="440px" width="935" height="1785">
       <img fetchpriority="high" src="img/hero.webp" srcset="img/hero.webp 935w, img/hero@2x.webp 1870w" sizes="100vw" width="935" height="1712"
-        alt="부산과학기술대학교 2027학년도 정원외 특별전형. 입학이 곧 취업. 모집학과 스마트팜치유산업과, 정시 원서접수 2027. 1. 4. ~ 1. 20. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 I유형 수혜 시).">
+        alt="부산과학기술대학교 2027학년도 정원외 특별전형. 입학이 곧 취업. 모집학과 스마트팜치유산업과. 1학년 등록금 0원, 입학과 동시에 취업 확정, 취·창업지원금 학기당 200만원(희망사다리 I유형 수혜 시).">
     </picture>
+    <div class="cd"><p class="cd-in" role="timer"><span class="cd-k">원서접수 마감까지</span><span class="cd-v"><b class="cd-d">D-</b><span class="cd-t">00:00:00</span></span></p></div>
   </div>
 
   <section class="panel" aria-labelledby="ttl">
@@ -163,6 +170,13 @@ img{display:block;max-width:100%}
   </nav>
 </main>
 <script>
+(()=>{const END=Date.parse('2027-01-20T23:59:59+09:00'),k=document.querySelector('.cd-k'),d=document.querySelector('.cd-d'),t=document.querySelector('.cd-t');
+if(!k)return;let off=0,id;const p=n=>String(n).padStart(2,'0');
+const tick=()=>{const r=Math.floor((END-(Date.now()+off))/1000);
+ if(r<0){k.textContent='정시 원서접수';d.textContent='마감되었습니다';t.textContent='';clearInterval(id);return}
+ const D=Math.floor(r/86400);d.textContent=D?'D-'+D:'D-DAY';t.textContent=p(Math.floor(r%86400/3600))+':'+p(Math.floor(r%3600/60))+':'+p(r%60)};
+tick();id=setInterval(tick,1000);
+const t0=Date.now();fetch(location.href,{method:'HEAD',cache:'no-store'}).then(res=>{const sd=Date.parse(res.headers.get('Date'));if(sd)off=sd+500-(t0+Date.now())/2;tick()}).catch(()=>{})})();
 (()=>{const d=document.querySelector('.dock'),l=document.querySelector('.links');
 if(d&&l&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>d.classList.toggle('is-hidden',e.isIntersecting),{threshold:.25}).observe(l)})();
 </script>
