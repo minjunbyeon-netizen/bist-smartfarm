@@ -206,6 +206,7 @@ def page(st):
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{CSS.replace("var(--overlap)", s["overlap"]).replace("calc(100vh - 248px)", "calc(100vh - 248px)" if len(SHOW) > 1 else "calc(100vh - 176px)")}</style>
+<script src="../track.js" defer></script>
 </head>
 <body>
 <main class="page">
